@@ -1413,6 +1413,7 @@ export default function HomePage() {
               {section.pages.map((page) => (
                 <button
                   className={`nav-item ${activePage === page.id ? "active" : ""}`}
+                  aria-current={activePage === page.id ? "page" : undefined}
                   key={page.id}
                   type="button"
                   onClick={() => setActivePage(page.id)}

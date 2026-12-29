@@ -1,0 +1,62 @@
+/* Visual tokens mapped from the local reference's final atende-pro.css layer.
+   Domain components, branding, data and behavior remain FXP-owned. */
+:root {
+  --background: #f7f6fc; --surface: #fff; --surface-strong: #f4f0fc;
+  --surface-soft: #f4f0fc; --foreground: #171329; --muted: #626078; --muted-strong: #626078;
+  --sidebar: #190b3d; --sidebar-strong: #28105c; --sidebar-muted: #e6dff5;
+  --primary: #7425e8; --primary-strong: #4e12c4; --line: #e6dff5; --line-strong: #cbb3f0;
+  --panel: #fff; --panel-soft: #f4f0fc; --success: #087a4d; --danger: #b72a40;
+  --info: #245fc5; --warning: #925600; --radius: 12px;
+  --shadow: 0 6px 24px rgba(61,26,121,.06);
+}
+body { background: var(--background); font-family: var(--fxp-font), 'Segoe UI', Arial, sans-serif; }
+button { border-radius: 999px; min-height: 44px; font-weight: 600; box-shadow: none; }
+button:not(.secondary):not(:disabled):hover { filter: brightness(.96); }
+button.secondary { color: var(--foreground); background: var(--surface); border-color: var(--line); }
+input:not([type=checkbox]):not([type=radio]), select, textarea { border-color: var(--line); border-radius: 12px; color: var(--foreground); }
+:is(input,select,textarea,button,a):focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
+.sidebar { background: linear-gradient(175deg,#190b3d,#28105c); color: #e6dff5; border-right-color: #ffffff14; }
+.sidebar .brand-logo, .sidebar .brand, .sidebar strong { color: #fff; }
+.sidebar .brand-logo { background: #fff; border-radius: 10px; padding: 8px 12px; filter: none; }
+.sidebar nav button { border-radius: 12px; background: transparent; color: #e6dff5; font-weight: 500; }
+.sidebar nav button:hover { background: #ffffff0f; color: #fff; }
+.sidebar nav button.active { background: linear-gradient(90deg,#8635f3,#5c16d6); color: #fff; }
+.sidebar :focus-visible { outline-color: #d1b8ff; }
+.sidebar .ai-card { background: #ffffff12; border-color: #ffffff24; }
+.sidebar .ai-card strong { color: #e6dff5; }
+.workspace, .workspace > *, .ops-panel, .kanban-panel { min-width: 0; }
+.kanban-board, .implementation-board, .ops-table { max-width: 100%; overflow-x: auto; }
+.ops-table-head, .ops-table-row { background-color: var(--surface); }
+.ops-table-head, .table-head, .capture-table-head { color: #554b70; background: #f4f0fc; }
+.kanban-column, .implementation-column { background: var(--surface-strong); border-color: var(--line); border-radius: 16px; }
+.kanban-card, .implementation-card, .capture-config-card, .integration-card { border-color: var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+.login-panel { border-color: var(--line); border-radius: 16px; box-shadow: var(--shadow); }
+.lead-capture-page, .proposal-page, .ops-panel, .integrations-panel, .agenda-panel { grid-column: 1 / -1; }
+.lead-capture-panel { background: var(--surface); }
+.capture-command-main { background: linear-gradient(135deg,#28105c,#7425e8); }
+.capture-command-grid > div, .capture-live-panel, .capture-overview .executive-metric { background: var(--surface); }
+.capture-overview-layout { grid-template-columns: minmax(0,1.4fr) minmax(240px,1fr); }
+.capture-overview { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.capture-command-grid span { overflow-wrap: anywhere; }
+.lead-capture-tabs button.active { background: var(--primary); color: white; border-color: var(--primary); }
+@media (max-width: 1000px) { .capture-overview-layout { grid-template-columns: minmax(0,1fr); } }
+.topbar button:not(.secondary), .login-form button { background: linear-gradient(90deg,#8635f3,#5c16d6); }
+@media (max-width: 768px) {
+  .sidebar { position: static; height: auto; padding: 12px 16px; gap: 10px; overflow: visible; min-width: 0; max-width: 100%; }
+  .sidebar .brand { min-height: 40px; padding: 0; }
+  .sidebar .brand-logo { font-size: 22px; }
+  .sidebar .nav-list { display: flex; flex-wrap: nowrap; gap: 8px; width: 100%; min-width: 0; max-width: 100%; overflow-x: auto; overflow-y: hidden; padding: 5px 3px 9px; }
+  .sidebar .nav-section-group, .sidebar .nav-section { display: contents; }
+  .sidebar .nav-divider { display: none; }
+  .sidebar nav button { flex: 0 0 auto; width: auto; white-space: nowrap; min-height: 44px; }
+  .sidebar .ai-card { margin: 0; padding: 8px 12px; min-height: 36px; }
+  .kanban-board, .implementation-board { display: flex; gap: 16px; overflow-x: auto; width: 100%; }
+  .kanban-column, .implementation-column { flex: 0 0 min(290px, 85vw); min-width: 0; }
+  .ops-table { width: 100%; min-width: 0; }
+  .ops-table-head, .ops-table-row { min-width: 920px; }
+}
+.panel, .card, .metric-card { border-color: var(--line); border-radius: 16px; box-shadow: var(--shadow); }
+th { background: #f4f0fc; color: #554b70; }
+td { border-color: var(--line); }
+tbody tr:hover { background: #faf8ff; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; } }

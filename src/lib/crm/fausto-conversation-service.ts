@@ -699,7 +699,7 @@ export class FaustoConversationService {
 
     return [
       "Reunião confirmada.",
-      "Na demonstração, vamos mostrar como sua autoescola pode usar o tráfego pago para gerar uma entrada constante de novos interessados em tirar a CNH e aumentar as oportunidades de matrícula.",
+      "Na demonstração, vamos mostrar como um agente de IA no WhatsApp pode agilizar o atendimento, economizar tempo com tarefas repetitivas e ajudar sua autoescola a fechar mais matrículas. Também vamos apresentar nossa estratégia de unir tráfego pago e agentes de IA para atrair novos interessados, aproveitar melhor cada oportunidade e aumentar o faturamento da sua autoescola.",
       "2 horas antes mandaremos a mensagem de lembrete da reunião. Até breve!",
     ].join("\n");
   }
