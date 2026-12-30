@@ -14,6 +14,8 @@ export function SmartIaForm() {
   const [error, setError] = useState("");
   const [storageAvailable, setStorageAvailable] = useState(true);
   const [retryPending, setRetryPending] = useState(false);
+  const [step, setStep] = useState(0);
+  const stepFields = ["fullName", "companyName", "segment", "phone", "acquisition", "volume", "organization", "challenge"] as const;
   const form = useRef<HTMLFormElement>(null);
   const receipt = useRef<Receipt | null>(null);
   const pendingPayload = useRef<Record<string, unknown> | null>(null);
@@ -34,6 +36,7 @@ export function SmartIaForm() {
           if (parsed.result?.ok) setResult({ ok: true, whatsappUrl: parsed.result.whatsappUrl?.startsWith("https://wa.me/") ? parsed.result.whatsappUrl : null });
           else {
             setRetryPending(true);
+            setStep(7);
             for (const [key, value] of Object.entries(savedPayload.data)) {
               const control = form.current?.elements.namedItem(key);
               if (control instanceof HTMLInputElement && control.type === "checkbox") control.checked = value === true;
@@ -46,10 +49,25 @@ export function SmartIaForm() {
   }, []);
 
   useEffect(() => { if (result?.ok) heading.current?.focus(); }, [result]);
+  useEffect(() => {
+    form.current?.querySelector<HTMLElement>(`[data-step="${step}"] input, [data-step="${step}"] select`)?.focus();
+  }, [step]);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (submitting.current) return;
+    if (!retryPending) {
+      const data = new FormData(event.currentTarget);
+      const field = stepFields[step];
+      const validation = submissionSchema.shape[field].safeParse(data.get(field));
+      if (!validation.success) {
+        setError(field === "phone" ? "Informe um WhatsApp válido com DDD." : "Preencha esta resposta para continuar.");
+        form.current?.querySelector<HTMLElement>(`[name="${field}"]`)?.focus();
+        return;
+      }
+      setError("");
+      if (step < 7) { setStep(step + 1); return; }
+    }
     submitting.current = true;
     setBusy(true); setError("");
     try {
@@ -112,24 +130,27 @@ export function SmartIaForm() {
         <button type="button" disabled={busy || !result.whatsappUrl} onClick={() => void continueOnWhatsapp()}>Continuar no WhatsApp</button>
         {!result.whatsappUrl && <p role="status">O canal comercial deste diagnóstico está em configuração. Sua solicitação já está registrada; não é preciso enviar novamente.</p>}
         <small>Abrir o WhatsApp não envia uma mensagem. Você decide se deseja enviá-la.</small>
-      </div> : <form ref={form} onSubmit={(event) => void submit(event)} aria-busy={busy}>
-        <p className={styles.hint}>7 perguntas rápidas · Para empresas de todos os segmentos</p>
+      </div> : <form ref={form} noValidate onSubmit={(event) => void submit(event)} aria-busy={busy}>
+        <p className={styles.hint} aria-live="polite">Etapa {step + 1} de 8 · Para empresas de todos os segmentos</p>
+        <progress className={styles.progress} value={step + 1} max={8} aria-label="Progresso do diagnóstico" />
         {retryPending && <p role="status">Há uma solicitação aguardando confirmação. Tente novamente para confirmar o mesmo envio, sem duplicar suas respostas.</p>}
         <fieldset disabled={busy || retryPending} className={styles.fields}>
-          <label htmlFor="smart-name">1. Seu nome completo<input id="smart-name" name="fullName" autoComplete="name" required minLength={2} maxLength={160} /></label>
-          <fieldset className={styles.company}><legend>2. Nome da empresa e segmento</legend>
-            <label htmlFor="smart-company">Nome da empresa<input id="smart-company" name="companyName" autoComplete="organization" required minLength={2} maxLength={160} /></label>
-            <label htmlFor="smart-segment">Segmento<input id="smart-segment" name="segment" placeholder="Ex.: lavanderia" required minLength={2} maxLength={120} /></label>
-          </fieldset>
-          <label htmlFor="smart-phone">3. WhatsApp com DDD<input id="smart-phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="(11) 99999-9999" required minLength={10} maxLength={30} /></label>
-          <Choice name="acquisition" title="4. Como sua empresa atrai clientes hoje?" options={acquisitionOptions} />
-          <Choice name="volume" title="5. Quantos contatos comerciais recebe por mês?" options={volumeOptions} />
-          <Choice name="organization" title="6. Como organiza o atendimento e as vendas?" options={organizationOptions} />
-          <Choice name="challenge" title="7. Qual é o seu maior desafio?" options={challengeOptions} />
+          <div data-step="0" hidden={step !== 0}><label htmlFor="smart-name">Seu nome completo<input id="smart-name" name="fullName" autoComplete="name" required minLength={2} maxLength={160} /></label></div>
+          <div data-step="1" hidden={step !== 1}><label htmlFor="smart-company">Nome da empresa<input id="smart-company" name="companyName" autoComplete="organization" required minLength={2} maxLength={160} /></label></div>
+          <div data-step="2" hidden={step !== 2}><label htmlFor="smart-segment">Segmento<input id="smart-segment" name="segment" placeholder="Ex.: lavanderia" required minLength={2} maxLength={120} /></label></div>
+          <div data-step="3" hidden={step !== 3}><label htmlFor="smart-phone">WhatsApp com DDD<input id="smart-phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="(11) 99999-9999" required minLength={10} maxLength={30} /></label></div>
+          <div data-step="4" hidden={step !== 4}><Choice name="acquisition" title="Como sua empresa atrai clientes hoje?" options={acquisitionOptions} /></div>
+          <div data-step="5" hidden={step !== 5}><Choice name="volume" title="Quantos contatos comerciais recebe por mês?" options={volumeOptions} /></div>
+          <div data-step="6" hidden={step !== 6}><Choice name="organization" title="Como organiza o atendimento e as vendas?" options={organizationOptions} /></div>
+          <div data-step="7" hidden={step !== 7}><Choice name="challenge" title="Qual é o seu maior desafio?" options={challengeOptions} />
           <label className={styles.consent}><input type="checkbox" name="messageConsent" /> <span>{consentText}</span></label>
           <p className={styles.notice}>Usaremos suas respostas e seu contato para registrar e analisar esta solicitação. A autorização de mensagens é opcional e não altera o acesso ao diagnóstico. Nenhuma mensagem automática será enviada nesta etapa.</p>
+          </div>
         </fieldset>
-        <button type="submit" className={styles.submit} disabled={busy}>{busy ? "Salvando sua solicitação…" : retryPending ? "Confirmar meu envio" : "Solicitar meu diagnóstico"}</button>
+        <div className={styles.actions}>
+          {step > 0 && <button type="button" disabled={busy || retryPending} onClick={() => { setError(""); setStep(step - 1); }}>Voltar</button>}
+          <button type="submit" disabled={busy}>{busy ? "Salvando sua solicitação…" : retryPending ? "Confirmar meu envio" : step < 7 ? "Próximo" : "Solicitar meu diagnóstico"}</button>
+        </div>
       </form>}
       {error && <p className={styles.error} role="alert">{error}</p>}
       {!storageAvailable && <p role="status">O navegador não permite guardar o comprovante nesta sessão. Para evitar um novo envio após recarregar, mantenha esta página aberta.</p>}

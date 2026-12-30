@@ -60,14 +60,28 @@ async function context() {
   return ctx;
 }
 async function fill(page, consent = false) {
-  await page.getByLabel("1. Seu nome completo").fill("Pessoa Fictícia");
+  await page.getByRole("button", { name: "Próximo", exact: true }).click();
+  assert.equal(await page.getByLabel("Seu nome completo").isVisible(), true);
+  assert.equal(await page.getByLabel("Nome da empresa", { exact: true }).isVisible(), false);
+  await page.getByLabel("Seu nome completo").fill("Pessoa Fictícia");
+  await page.getByRole("button", { name: "Próximo", exact: true }).click();
   await page.getByLabel("Nome da empresa", { exact: true }).fill("Lavanderia de Teste");
+  await page.getByRole("button", { name: "Voltar", exact: true }).click();
+  assert.equal(await page.getByLabel("Seu nome completo").inputValue(), "Pessoa Fictícia");
+  await page.getByRole("button", { name: "Próximo", exact: true }).click();
+  assert.equal(await page.getByLabel("Nome da empresa", { exact: true }).inputValue(), "Lavanderia de Teste");
+  await page.getByRole("button", { name: "Próximo", exact: true }).click();
   await page.getByLabel("Segmento", { exact: true }).fill("Lavanderia");
-  await page.getByLabel("3. WhatsApp com DDD").fill("(11) 98888-7777");
-  await page.getByLabel("4. Como sua empresa atrai clientes hoje?").selectOption("Indicações");
-  await page.getByLabel("5. Quantos contatos comerciais recebe por mês?").selectOption("Até 50");
-  await page.getByLabel("6. Como organiza o atendimento e as vendas?").selectOption("WhatsApp manual");
-  await page.getByLabel("7. Qual é o seu maior desafio?").selectOption("Atender mais rápido");
+  await page.getByRole("button", { name: "Próximo", exact: true }).click();
+  await page.getByLabel("WhatsApp com DDD").fill("(11) 98888-7777");
+  await page.getByRole("button", { name: "Próximo", exact: true }).click();
+  await page.getByLabel("Como sua empresa atrai clientes hoje?").selectOption("Indicações");
+  await page.getByRole("button", { name: "Próximo", exact: true }).click();
+  await page.getByLabel("Quantos contatos comerciais recebe por mês?").selectOption("Até 50");
+  await page.getByRole("button", { name: "Próximo", exact: true }).click();
+  await page.getByLabel("Como organiza o atendimento e as vendas?").selectOption("WhatsApp manual");
+  await page.getByRole("button", { name: "Próximo", exact: true }).click();
+  await page.getByLabel("Qual é o seu maior desafio?").selectOption("Atender mais rápido");
   assert.equal(await page.getByRole("checkbox").isChecked(), false);
   if (consent) await page.getByRole("checkbox").check();
 }
@@ -116,7 +130,7 @@ try {
     assert.equal(records.size, before + 1);
     await page.reload();
     await page.getByRole("button", { name: "Confirmar meu envio" }).waitFor();
-    assert.equal(await page.getByLabel("1. Seu nome completo").inputValue(), "Pessoa Fictícia");
+    assert.equal(await page.getByLabel("Seu nome completo").inputValue(), "Pessoa Fictícia");
     await page.getByRole("button", { name: "Confirmar meu envio" }).click();
     await page.getByRole("heading", { name: "Recebemos suas respostas." }).waitFor();
     assert.equal(records.size, before + 1);
