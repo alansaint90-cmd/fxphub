@@ -71,7 +71,7 @@ describe("isolated Smart IA submission HTTP handlers", () => {
     const row = [...records.values()][0];
     expect(row.messageConsent).toBe(true); expect(row.consentAt).toBeInstanceOf(Date);
     expect(row.consentSource).toBe("diagnostico-smart-ia:youtube"); expect(row.consentText).toBe(consentText);
-    expect(row.consentVersion).toBe("smart-ia-diagnostic-v1");
+    expect(row.consentVersion).toBe("smart-ia-diagnostic-v2");
   });
   it("never substitutes the legacy number or trusts an unverified destination", async () => {
     for (const environment of [{}, { SMART_IA_WHATSAPP_NUMBER: "5511999999999" }, { SMART_IA_WHATSAPP_NUMBER: "javascript:bad", SMART_IA_WHATSAPP_VERIFIED: "true" }]) {

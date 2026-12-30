@@ -25,6 +25,7 @@ COPY --from=builder /app/.next ./.next
 COPY --from=builder /app/public ./public
 COPY --from=builder /app/src/lib/db ./src/lib/db
 COPY --from=builder /app/scripts ./scripts
+COPY --from=builder /app/docs/smart-ia ./docs/smart-ia
 COPY package.json package-lock.json next.config.ts drizzle.config.ts tsconfig.json ./
 
 EXPOSE 3000

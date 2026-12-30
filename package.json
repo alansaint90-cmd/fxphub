@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "next dev",
-    "start": "npm run db:ensure-active-clients && npm run db:ensure-lead-capture && npm run db:ensure-tasks && npm run db:ensure-super-admins && next start",
+    "start": "npm run db:ensure-active-clients && npm run db:ensure-lead-capture && npm run db:ensure-tasks && npm run db:ensure-super-admins && node scripts/ensure-smart-ia-schema.mjs && node scripts/start-with-smart-ia.mjs",
     "build": "next build",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",

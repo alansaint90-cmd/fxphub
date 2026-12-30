@@ -44,6 +44,7 @@ export interface LeadFormConversationContext {
 }
 
 export interface CrmRepository {
+  pauseAi(leadId: string): Promise<void>;
   upsertLead(input: { whatsappJid: string; phone: string; pushName?: string }): Promise<LeadRecord>;
   getLatestLeadFormContextByPhone(phone: string): Promise<LeadFormConversationContext | null>;
   applyLeadFormContextToLead(input: { leadId: string; context: LeadFormConversationContext }): Promise<LeadRecord>;

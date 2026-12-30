@@ -59,6 +59,13 @@ export class FaustoConversationService {
       return { response: "", shouldSend: false };
     }
 
+    if (lead.qualificationSummary?.startsWith("SMART_IA:") && /^(sair|parar|cancelar mensagens|stop)[.!\s]*$/i.test(input.text.trim())) {
+      await this.crm.pauseAi(lead.id);
+      const response = "Recebemos seu pedido para não receber mais mensagens. O atendimento automático foi interrompido.";
+      await this.crm.saveOutboundMessage({ leadId: lead.id, body: response });
+      return { response, shouldSend: true };
+    }
+
     const latestOutbound = await this.crm.getLatestOutboundMessage(lead.id);
     const activeFlow = getActiveConversationFlow(lead, latestOutbound);
 
@@ -699,7 +706,9 @@ export class FaustoConversationService {
 
     return [
       "Reunião confirmada.",
-      "Na demonstração, vamos mostrar como um agente de IA no WhatsApp pode agilizar o atendimento, economizar tempo com tarefas repetitivas e ajudar sua autoescola a fechar mais matrículas. Também vamos apresentar nossa estratégia de unir tráfego pago e agentes de IA para atrair novos interessados, aproveitar melhor cada oportunidade e aumentar o faturamento da sua autoescola.",
+      lead.qualificationSummary?.startsWith("SMART_IA:")
+        ? "Na demonstração, vamos mostrar como agentes de IA no WhatsApp, combinados com tráfego pago, podem economizar tempo com tarefas repetitivas, agilizar o atendimento e ajudar sua empresa a aproveitar mais oportunidades de venda."
+        : "Na demonstração, vamos mostrar como um agente de IA no WhatsApp pode agilizar o atendimento, economizar tempo com tarefas repetitivas e ajudar sua autoescola a fechar mais matrículas. Também vamos apresentar nossa estratégia de unir tráfego pago e agentes de IA para atrair novos interessados, aproveitar melhor cada oportunidade e aumentar o faturamento da sua autoescola.",
       "2 horas antes mandaremos a mensagem de lembrete da reunião. Até breve!",
     ].join("\n");
   }

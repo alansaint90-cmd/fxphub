@@ -7,6 +7,10 @@ import type { CrmRepository, LeadFormConversationContext, LeadRecord } from "./t
 const modifiedBy = env.SYSTEM_USER_ID;
 
 export class DrizzleCrmRepository implements CrmRepository {
+  async pauseAi(leadId: string): Promise<void> {
+    await db.update(leads).set({ aiPaused: true, updatedAt: new Date(), modifiedBy })
+      .where(and(eq(leads.id, leadId), eq(leads.isDeleted, false)));
+  }
   async upsertLead(input: { whatsappJid: string; phone: string; pushName?: string }): Promise<LeadRecord> {
     const [lead] = await db
       .insert(leads)

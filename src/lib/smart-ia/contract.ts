@@ -1,8 +1,8 @@
 import { z } from "zod";
 
 export const smartIaSlug = "diagnostico-smart-ia";
-export const consentText = "Autorizo a FXP Assessoria a me enviar mensagens sobre este diagnóstico no WhatsApp. Opcional; não inclui marketing.";
-export const consentVersion = "smart-ia-diagnostic-v1";
+export const consentText = "Autorizo a FXP Assessoria a entrar em contato comigo pelo WhatsApp para confirmar meu diagnóstico e conversar sobre o agendamento. Posso cancelar essa autorização a qualquer momento. Opcional; não inclui marketing.";
+export const consentVersion = "smart-ia-diagnostic-v2";
 export const acquisitionOptions = ["Tráfego pago", "Redes sociais", "Indicações", "Outros"] as const;
 export const volumeOptions = ["Até 50", "51 a 150", "151 a 500", "Mais de 500", "Não sei"] as const;
 export const organizationOptions = ["WhatsApp manual", "CRM", "Agente de IA", "Outro"] as const;

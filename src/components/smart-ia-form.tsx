@@ -144,7 +144,7 @@ export function SmartIaForm() {
           <div data-step="6" hidden={step !== 6}><Choice name="organization" title="Como organiza o atendimento e as vendas?" options={organizationOptions} /></div>
           <div data-step="7" hidden={step !== 7}><Choice name="challenge" title="Qual é o seu maior desafio?" options={challengeOptions} />
           <label className={styles.consent}><input type="checkbox" name="messageConsent" /> <span>{consentText}</span></label>
-          <p className={styles.notice}>Usaremos suas respostas e seu contato para registrar e analisar esta solicitação. A autorização de mensagens é opcional e não altera o acesso ao diagnóstico. Nenhuma mensagem automática será enviada nesta etapa.</p>
+          <p className={styles.notice}>Usaremos suas respostas e seu contato para registrar e analisar esta solicitação. Se autorizar, após salvar programaremos uma confirmação no WhatsApp em aproximadamente 10 segundos, quando o canal estiver disponível. Sem autorização, nenhuma mensagem automática será enviada.</p>
           </div>
         </fieldset>
         <div className={styles.actions}>
