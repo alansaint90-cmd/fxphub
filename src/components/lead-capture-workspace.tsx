@@ -116,7 +116,7 @@ export function LeadCaptureWorkspace() {
   const filteredVisible = filtered.filter((lead) => new Date(lead.createdAt).getTime() >= LEAD_CAPTURE_RESET_AT);
   const qualified = filteredVisible.filter((lead) => lead.qualificationStatus === "qualified");
   const unqualified = filteredVisible.filter((lead) => lead.qualificationStatus === "unqualified");
-  const defaultSlug = settings?.slug || "diagnostico-autoescola";
+  const defaultSlug = "diagnostico-smart-ia";
   const publicUrl = `${typeof window !== "undefined" ? window.location.origin : ""}/formulario/${defaultSlug}`;
   const todayCount = visibleLeads.filter((lead) => new Date(lead.createdAt).toDateString() === new Date().toDateString()).length;
   const qualificationRate = visibleLeads.length ? Math.round((visibleLeads.filter((lead) => lead.qualificationStatus === "qualified").length / visibleLeads.length) * 100) : 0;
@@ -252,16 +252,16 @@ export function LeadCaptureWorkspace() {
               <a href={publicUrl} target="_blank">Abrir formulario</a>
             </div>
             <div className="capture-public-preview">
-              <span>Formulario interativo em 5 etapas</span>
-              <strong>{settings?.title || "Diagnostico comercial para autoescolas"}</strong>
+              <span>Novo formulário · 7 perguntas</span>
+              <strong>Diagnóstico Smart IA | FXP Assessoria</strong>
               <small>Use este link em anuncios, bio, WhatsApp ou QR Code.</small>
             </div>
           </div>
           <div className="capture-config-card">
-            <h3>Status</h3>
-            <span>{settings?.isActive ? "Formulario ativo" : "Formulario aguardando configuracao"}</span>
-            <span>Score minimo: {settings?.qualifiedMinScore ?? 50}</span>
-            <span>WhatsApp: {settings?.whatsappNumber || "Nao configurado"}</span>
+            <h3>Diagnóstico Smart IA</h3>
+            <span>Formulário anterior desativado. Dados históricos preservados.</span>
+            <span>Sem score mínimo ou filtro de segmento.</span>
+            <span>Destino WhatsApp em configuração exclusiva do Smart IA.</span>
             <div className="capture-qr" aria-label="QR Code visual do formulario">
               <i /><i /><i /><i /><i /><i /><i /><i /><i />
             </div>
